@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExpenseIQ | Spending Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Expense<span>IQ</span></a>
+    <span class="topbar-note">Personal finance dashboard</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR MONEY, MADE CLEAR</p>
+        <h1>Spending dashboard</h1>
+        <p class="muted">Record expenses, import a CSV, and understand your spending.</p>
+      </div>
+      <div class="status-pill"><span class="status-dot"></span> Local dashboard</div>
+    </section>
+
+    <section class="stats-grid" aria-label="Expense summary">
+      <article class="stat-card">
+        <p>Total spent</p>
+        <h2 id="total-spent">₹0.00</h2>
+      </article>
+      <article class="stat-card">
+        <p>Transactions</p>
+        <h2 id="total-expenses">0</h2>
+      </article>
+      <article class="stat-card">
+        <p>Average expense</p>
+        <h2 id="average-expense">₹0.00</h2>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ADD A RECORD</p>
+            <h2>Add an expense</h2>
+          </div>
+        </div>
+        <form id="expense-form">
+          <label for="title">Expense name</label>
+          <input id="title" name="title" placeholder="e.g. Lunch" required maxlength="120">
+
+          <div class="two-columns">
+            <div>
+              <label for="amount">Amount (₹)</label>
+              <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="250" required>
+            </div>
+            <div>
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Choose category</option>
+                <option>Food</option><option>Travel</option><option>Shopping</option>
+                <option>Bills</option><option>Education</option><option>Health</option>
+                <option>Entertainment</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="expense_date">Date</label>
+          <input id="expense_date" name="expense_date" type="date" required>
+
+          <label for="notes">Notes <span class="optional">(optional)</span></label>
+          <input id="notes" name="notes" placeholder="Any details">
+
+          <button class="primary-button" type="submit">Add expense</button>
+          <p id="form-message" class="message" role="status"></p>
+        </form>
+
+        <hr>
+        <div class="import-area">
+          <h3>Import from CSV</h3>
+          <p class="muted small">Required columns: title, amount, category, expense_date</p>
+          <form id="import-form">
+            <input id="csv-file" name="file" type="file" accept=".csv,text/csv" required>
+            <button class="secondary-button" type="submit">Import CSV</button>
+          </form>
+          <p id="import-message" class="message" role="status"></p>
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">WHERE IT GOES</p>
+            <h2>Spending by category</h2>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="category-chart" aria-label="Spending by category chart"></canvas></div>
+        <p id="chart-empty" class="muted small">Add an expense to see your category breakdown.</p>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR RECORDS</p>
+          <h2>Recent expenses</h2>
+        </div>
+        <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Notes</th><th class="amount-cell">Amount</th></tr></thead>
+          <tbody id="expenses-body">
+            <tr><td colspan="5" class="empty-state">Loading expenses…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <p class="footer-note">ExpenseIQ · Your starter project stores data locally on this computer.</p>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

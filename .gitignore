@@ -1,0 +1,11 @@
+﻿.env
+.env.*
+!.env.example
+.neon
+.vercel/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+data/
+app_backup.py
